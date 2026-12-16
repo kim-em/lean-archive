@@ -932,14 +932,14 @@ instance (fileSize offset length : UInt64) :
       offset ≤ fileSize ∧ length ≤ fileSize - offset := Iff.rfl
 
 /-- Helper: an `IO Unit` action that evaluates to `EST.Out.error _ _` at
-    every `Void IO.RealWorld` state cannot equal `pure ()`. Used to discharge
+    every `ST.Internal.Void IO.RealWorld` state cannot equal `pure ()`. Used to discharge
     the `assertSpanInFile = pure ()` hypothesis once a guard has been shown
     to fire, by evaluating both sides at an arbitrary state. -/
 private theorem io_ne_pure_of_state_error
     {x : IO Unit} {e : IO.Error}
-    (hx : ∀ s : Void IO.RealWorld, x s = EST.Out.error e s) :
+    (hx : ∀ s : ST.Internal.Void IO.RealWorld, x s = EST.Out.error e s) :
     x ≠ pure () := fun h => by
-  have ⟨s⟩ : Nonempty (Void IO.RealWorld) := Void.instNonempty
+  have ⟨s⟩ : Nonempty (ST.Internal.Void IO.RealWorld) := ST.Internal.Void.instNonempty
   have happ : EST.Out.error (σ := IO.RealWorld) (α := Unit) e s = EST.Out.ok () s := by
     rw [← hx s]; exact congrFun h s
   cases happ

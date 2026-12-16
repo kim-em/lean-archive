@@ -92,11 +92,11 @@ package «lean-archive» where
   moreLinkArgs := run_io do return (← zlibLinkFlags) ++ (← ltoLinkFlags)
   testDriver := "test"
 
-require «lean-zip» from git "https://github.com/kim-em/lean-zip" @ "92afd2178ecae951e876babe1bd0a54995f9edb6"
+require «lean-zip» from git "https://github.com/kim-em/lean-zip" @ "7fed821e5befcde90be9d9e7f83cd44bf3ef12b3"
 
-require «lean-zlib» from git "https://github.com/kim-em/lean-zlib" @ "270c2daedb55d6c756080254e8a17ae95319790e"
+require «lean-zlib» from git "https://github.com/kim-em/lean-zlib" @ "3fe776c308e27488d99569c41e9acd1b1eb26967"
 
-require zipCommon from git "https://github.com/kim-em/lean-zip-common" @ "a9ffa91f53ff542c3ce96619d7b455d676e8ebc9"
+require zipCommon from git "https://github.com/kim-em/lean-zip-common" @ "d52d880df5933416bc495a775d38ad17d8fcea86"
 
 lean_lib Archive
 

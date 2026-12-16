@@ -113,6 +113,12 @@ under `testdata/` byte-deterministically.
 - ZIP compression always uses zlib; there is no pure-Lean compression
   path yet (decompression has one via `useNative`).
 
+## Lean toolchain
+
+This repository tracks every Lean release candidate and stable release; the current
+version is in [`lean-toolchain`](lean-toolchain). It is kept current by an AI agent, see
+[kim-em/toolchain-bumps](https://github.com/kim-em/toolchain-bumps).
+
 ## License
 
 Apache 2.0. Test fixtures from other projects are used under their own
