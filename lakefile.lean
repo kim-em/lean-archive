@@ -92,7 +92,7 @@ package «lean-archive» where
   moreLinkArgs := run_io do return (← zlibLinkFlags) ++ (← ltoLinkFlags)
   testDriver := "test"
 
-require «lean-zip» from git "https://github.com/kim-em/lean-zip" @ "11c1557c86fb449ddd2f1963e888327f8115393b"
+require «lean-zip» from git "https://github.com/kim-em/lean-zip" @ "0ec87527f685364142e677fd0f1793ee2d92cbfc"
 
 require «lean-zlib» from git "https://github.com/kim-em/lean-zlib" @ "3fe776c308e27488d99569c41e9acd1b1eb26967"
 
